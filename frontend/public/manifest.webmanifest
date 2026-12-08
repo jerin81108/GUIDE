@@ -1,0 +1,17 @@
+{
+  "name": "Glide — Hands-Free Computer Control",
+  "short_name": "Glide",
+  "description": "Free, private hands-free computer control using any webcam.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b18",
+  "theme_color": "#060b18",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060b18;
+    color: #f1f5f9;
+  }
+
+  :focus-visible {
+    outline: 3px solid #22d3ee;
+    outline-offset: 3px;
+  }
+}
+
+/* Calm control screen surface */
+.control-surface {
+  background-color: #070d1c;
+}
+
+/* High-contrast target highlight for Glide dwell & switch scanning */
+[data-glide-hovered="true"] {
+  outline: 3px solid #22d3ee !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.2);
+}
+
+[data-scan-active-row="true"] {
+  outline: 3px solid #a78bfa !important;
+  outline-offset: 4px;
+  background-color: rgba(139, 92, 246, 0.08);
+}
+
+[data-scan-active-cell="true"] {
+  outline: 4px solid #22d3ee !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

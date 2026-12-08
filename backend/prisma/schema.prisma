@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  syncConsent  Boolean       @default(false)
+  tokenVersion Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  profiles     Profile[]
+  phraseBoards PhraseBoard[]
+}
+
+model Profile {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  environment String       @default("desk")
+  isDefault   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  settings    Settings?
+  calibration Calibration?
+
+  @@index([userId])
+}
+
+model Settings {
+  id                   String   @id @default(cuid())
+  profileId            String   @unique
+  profile              Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  dwellTimeMs          Int      @default(900)
+  pointerSpeed         Float    @default(1.2)
+  smoothing            Float    @default(0.6)
+  longBlinkClick       Boolean  @default(true)
+  longBlinkMs          Int      @default(450)
+  mouthSpeakEnabled    Boolean  @default(true)
+  browDeleteEnabled    Boolean  @default(true)
+  edgeScrollEnabled    Boolean  @default(true)
+  switchScanEnabled    Boolean  @default(false)
+  switchScanIntervalMs Int      @default(1200)
+  dwellRadiusPx        Int      @default(38)
+  language             String   @default("en")
+  updatedAt            DateTime @updatedAt
+}
+
+model Calibration {
+  id        String   @id @default(cuid())
+  profileId String   @unique
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  matrixA   Float    @default(1)
+  matrixB   Float    @default(0)
+  matrixTx  Float    @default(0)
+  matrixC   Float    @default(0)
+  matrixD   Float    @default(1)
+  matrixTy  Float    @default(0)
+  meanError Float?
+  updatedAt DateTime @updatedAt
+}
+
+model PhraseBoard {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  language  String   @default("en")
+  category  String   @default("custom")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  phrases   Phrase[]
+
+  @@index([userId])
+}
+
+model Phrase {
+  id        String      @id @default(cuid())
+  boardId   String
+  board     PhraseBoard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  text      String
+  language  String      @default("en")
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+
+  @@index([boardId])
+}

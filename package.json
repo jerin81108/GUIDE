@@ -1,0 +1,18 @@
+{
+  "name": "glide-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Glide - Hands-free computer control using any webcam",
+  "scripts": {
+    "dev": "pnpm --filter glide-frontend dev",
+    "dev:frontend": "pnpm --filter glide-frontend dev",
+    "dev:backend": "pnpm --filter glide-backend dev",
+    "build": "pnpm --filter glide-frontend build && pnpm --filter glide-backend build",
+    "build:frontend": "pnpm --filter glide-frontend build",
+    "build:backend": "pnpm --filter glide-backend build",
+    "typecheck": "pnpm --filter glide-frontend typecheck && pnpm --filter glide-backend typecheck",
+    "test": "pnpm --filter glide-frontend test && pnpm --filter glide-backend test",
+    "test:frontend": "pnpm --filter glide-frontend test",
+    "test:backend": "pnpm --filter glide-backend test"
+  }
+}
